@@ -1,0 +1,4 @@
+import {projects} from '../../data';
+import {notFound} from 'next/navigation';
+export function generateStaticParams(){return projects.map(p=>({slug:p.slug}))}
+export default async function Project({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const p=projects.find(p=>p.slug===slug);if(!p)notFound();return <main className="wrap detail"><a href="/#projects">← All projects</a><p className="eyebrow">{p.type}</p><h1>{p.name}</h1><p className="intro">{p.description}</p>{p.image&&<img className="detail-image" src={p.image} alt={p.name}/>}<section><h2>My contributions</h2><ul>{p.details.map(t=><li key={t}>{t}</li>)}</ul><p>{p.tools}</p><a className="button" href={p.url} target="_blank" rel="noreferrer">View live project ↗</a></section>{slug==='saardchaisri'&&<p className="note">Collaborative internship project at One Geo Survey Co., Ltd. Individual contributions are described above.</p>}</main>}
